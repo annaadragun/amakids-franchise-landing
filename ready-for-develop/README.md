@@ -76,9 +76,11 @@ The B2B draft uses the shared franchise header and locally hosted course imagery
 ## Deployment and versioning
 
 - Pushes to `main` publish the latest site at `https://annaadragun.github.io/amakids-franchise-landing/`.
-- Annotated tags matching `v*` create a GitHub Release and publish that exact source under `https://annaadragun.github.io/amakids-franchise-landing/versions/<tag>/`.
+- Annotated release tags publish the matching snapshot under `https://annaadragun.github.io/amakids-franchise-landing/versions/<tag>/`.
+- English uses `english-v*` tags and Mental Arithmetic uses `mental-arithmetic-v*` tags. Each series advances independently. Course releases show a direct link to the course in the tagged snapshot.
+- Franchise-wide releases use `v*`. The first English release keeps its published tag `v0.5.0`. The published Mental Arithmetic releases keep the tags `v0.2.0`, `v0.3.0` and `v0.3.1`.
 - GitHub automatically attaches ZIP and TAR source archives to every release.
-- Published tags are permanent snapshots. Make changes on `main`, then create a new semantic version tag such as `v0.2.0`.
+- Published tags are permanent snapshots. Make changes on `main`, then create the next semantic version in the relevant series.
 - Release automation records the tag in `.github/published-version-tags.txt` on `main` and explicitly starts the Pages deployment.
 - The Pages deployment adds `noindex, noimageindex` to the HTML it serves at the latest and versioned URLs. This keeps the pages accessible by direct link while opting out of search indexing.
 

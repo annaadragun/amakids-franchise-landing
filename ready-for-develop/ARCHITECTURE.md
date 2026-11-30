@@ -27,6 +27,6 @@ GitHub Pages serves directory indexes, giving clean URLs such as `/programs/`. T
 
 ## Release behavior
 
-`main` is the editable latest site. A `v*` tag captures an immutable commit. The release workflow creates a matching GitHub Release, records the tag in `.github/published-version-tags.txt` on `main` and explicitly starts the Pages deployment. The deployment copies the latest source to the site root and extracts every version tag's `ready-for-develop/` tree into `/versions/<tag>/`.
+`main` is the editable latest site. Annotated `english-v*`, `mental-arithmetic-v*` and `v*` tags capture immutable commits for English, Mental Arithmetic and the franchise site. The release workflow links to the relevant course or franchise homepage, records the tag in `.github/published-version-tags.txt` on `main` and explicitly starts the Pages deployment. The deployment copies the latest source to the site root and extracts each release tag's `ready-for-develop/` tree into `/versions/<tag>/`, including snapshots published before the course prefixes were introduced.
 
 The registry gives the release deployment a distinct commit SHA. This matters when the tag and the latest branch initially share a commit. The explicit dispatch starts Pages after the registry update because the automation's push cannot trigger another push workflow.

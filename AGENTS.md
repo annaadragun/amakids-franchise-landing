@@ -20,7 +20,7 @@
 ## Publishing and versions
 
 - A push to `main` republishes the latest site at the root GitHub Pages URL.
-- An annotated tag matching `v*` creates a GitHub Release, registers the tag on `main`, and starts Pages deployment for an immutable live preview at `/versions/<tag>/`.
+- Use annotated `english-v*` tags for English, `mental-arithmetic-v*` for Mental Arithmetic, and `v*` for franchise-wide milestones. Each creates a GitHub Release, registers the tag on `main` and deploys an immutable live preview at `/versions/<tag>/`. Course releases link directly to their course.
 - Never move, replace, or recreate a published version tag. Create the next semantic version instead.
 - Keep the Pages assembly rooted at `ready-for-develop/`; the workflow-generated `public/` directory must not be committed.
 - `.github/published-version-tags.txt` is the small automation registry that gives every release-triggered Pages deployment a unique `main` commit. Do not remove released tags from it.

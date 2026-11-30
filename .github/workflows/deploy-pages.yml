@@ -38,7 +38,7 @@ jobs:
             mkdir -p "public/versions/$tag"
             git archive --format=tar "$tag" ready-for-develop/ \
               | tar -x --strip-components=1 -C "public/versions/$tag"
-          done < <(git tag --list 'v*' --sort=version:refname)
+          done < <(git tag --list 'v*' 'english-v*' 'mental-arithmetic-v*' --sort=version:refname)
 
       - name: Exclude published HTML from search indexing
         shell: bash

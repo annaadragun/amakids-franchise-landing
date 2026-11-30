@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - "v*"
+      - "english-v*"
+      - "mental-arithmetic-v*"
 
 permissions:
   actions: write
@@ -34,18 +36,34 @@ jobs:
             exit 0
           fi
 
+          case "$TAG_NAME" in
+            english-v*)
+              project='AMAkids English'
+              version="${TAG_NAME#english-}"
+              project_path='programs/english/'
+              ;;
+            mental-arithmetic-v*)
+              project='AMAkids Mental Arithmetic'
+              version="${TAG_NAME#mental-arithmetic-}"
+              project_path='programs/mental-arithmetic/'
+              ;;
+            *)
+              project='AMAkids Franchise'
+              version="$TAG_NAME"
+              project_path=''
+              ;;
+          esac
+          if [[ ! -f "ready-for-develop/${project_path}index.html" ]]; then
+            printf 'Missing release entry point: %s\n' "${project_path}index.html" >&2
+            exit 1
+          fi
+
           site_url='https://annaadragun.github.io/amakids-franchise-landing/'
           preview_url="${site_url}versions/${TAG_NAME}/"
           {
-            printf '## Published site\n\n'
-            if [[ -f ready-for-develop/programs/english/index.html ]]; then
-              printf -- '- **English · %s** — <%sprograms/english/>\n' "$TAG_NAME" "$preview_url"
-            fi
-            if [[ -f ready-for-develop/programs/mental-arithmetic/index.html ]]; then
-              printf -- '- **Mental Arithmetic · %s** — <%sprograms/mental-arithmetic/>\n' "$TAG_NAME" "$preview_url"
-            fi
-            printf -- '- **AMAkids site · %s** — <%s>\n' "$TAG_NAME" "$preview_url"
-            printf -- '- **Latest AMAkids site · main** — <%s>\n' "$site_url"
+            printf '## Published preview\n\n'
+            printf -- '- **%s · %s** — <%s%s>\n' "$project" "$version" "$preview_url" "$project_path"
+            printf -- '- **Latest %s** — <%s%s>\n' "$project" "$site_url" "$project_path"
             printf '\nGitHub also attaches ZIP and TAR archives containing the complete source at this tag.\n\n'
             git for-each-ref --format='%(contents:body)' "refs/tags/$TAG_NAME"
           } > "$RUNNER_TEMP/release-notes.md"
@@ -53,7 +71,7 @@ jobs:
           gh release create "$TAG_NAME" \
             --repo "$REPOSITORY" \
             --verify-tag \
-            --title "AMAkids franchise site ${TAG_NAME}" \
+            --title "${project} · ${version}" \
             --notes-file "$RUNNER_TEMP/release-notes.md"
 
       - name: Register version for GitHub Pages
