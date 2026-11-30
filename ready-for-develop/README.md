@@ -6,7 +6,7 @@ This folder is the handoff package and canonical source for the static AMAkids f
 
 Run `make dev` from the repository root or run **AMAkids: Start local site** in VS Code (`⌘⇧B` on macOS). The server uses `ready-for-develop/` as the web root.
 
-Open the [homepage](http://127.0.0.1:4173/) or [Mental Arithmetic page](http://127.0.0.1:4173/programs/mental-arithmetic/). Refresh after edits. Use `make dev PORT=4174` for a different port.
+Open the [homepage](http://127.0.0.1:4173/), [Mental Arithmetic page](http://127.0.0.1:4173/programs/mental-arithmetic/) or [English page](http://127.0.0.1:4173/programs/english/). Refresh after edits. Use `make dev PORT=4174` for a different port.
 
 ## Architecture
 
@@ -15,7 +15,8 @@ ready-for-develop/
 ├── index.html                         # homepage
 ├── partnership-models/index.html      # route placeholder
 ├── programs/index.html                # program catalogue
-├── programs/mental-arithmetic/        # first complete program subroute
+├── programs/mental-arithmetic/        # Mental Arithmetic program subroute
+├── programs/english/                  # English program subroute
 ├── resources/index.html               # franchise guide library
 ├── platform/index.html                # route placeholder
 ├── partnership-proposal/index.html    # route placeholder
@@ -31,7 +32,8 @@ ready-for-develop/
     │   ├── scripts/
     │   ├── styles/
     │   └── videos/
-    └── mental-arithmetic/             # program-page images, styles and behavior
+    ├── mental-arithmetic/             # program-page images, styles and behavior
+    └── english/                       # English program images and styles
 ```
 
 Use `shared/` only for reusable website-wide code and assets. Give every substantial new page or feature its own directory under `modules/`. Routes remain at the web root and load their shared and module-specific resources with relative paths.
@@ -44,11 +46,12 @@ The header is rendered from `shared/scripts/site-shell.js`. Its route list is th
 - `/partnership-models/` — future partnership-model detail page.
 - `/programs/` — program catalogue and parent route.
 - `/programs/mental-arithmetic/` — Mental Arithmetic program page for partners, teachers and families.
+- `/programs/english/` — first partner-facing English programme preview.
 - `/resources/` — dedicated Franchise Guides & Resources library, linked from the homepage and shared navigation.
 - `/platform/` — future platform and CRM page.
 - `/partnership-proposal/` — future commercial proposal page.
 
-The partnership-model, platform and partnership-proposal routes remain deliberate design placeholders. The program catalogue now exposes the first completed child route without inventing content for the remaining program pages.
+The partnership-model, platform and partnership-proposal routes remain deliberate design placeholders. The program catalogue links to Mental Arithmetic and English. The Memory Training course page is planned separately.
 
 ## Lead form
 
@@ -56,7 +59,7 @@ The homepage franchise form is a prototype flow: it asks for name, email, phone/
 
 The franchise landing page mirrors the current visible structure of [amakids.com/franchise](https://amakids.com/franchise/), including its network figures and program age ranges. `Franchise Guides & Resources` is a separate route; article thumbnails are hosted locally and article links open the original AMAkids posts. Recheck live copy and figures before publishing, as the source page can change.
 
-The Programs dropdown currently lists only the ready Mental Arithmetic page. English and Memorika will be added after their partner-facing pages are prepared. The homepage hero and partnership-format cards use locally stored 1536×1024 WebP illustrative images in `modules/franchise-landing/images/partnership/`; they are generated representations, not documentary photos of actual AMAkids partners or students.
+The Programs dropdown links to Mental Arithmetic and English. The homepage hero and partnership-format cards use locally stored 1536×1024 WebP illustrative images in `modules/franchise-landing/images/partnership/`; they are generated representations, not documentary photos of actual AMAkids partners or students.
 
 The Mental Arithmetic page links to the AMAkids platform demo and the partnership models on the homepage.
 
@@ -65,6 +68,10 @@ The homepage Mental Arithmetic card and the shared Programs dropdown both open `
 ## Mental Arithmetic program page
 
 The course page uses its original program header, with dedicated assets and styles in `modules/mental-arithmetic/`. It covers the soroban method, skills, Junior and Senior tracks, age groups, the roadmap, what the program offers and frequently asked questions. The hero uses an illustrative classroom image. Photos of partner classrooms and AMAkids events appear below the learning materials. The materials section includes locally hosted Workbooks & Augmented Reality and Inside the AMAkids Platform videos. The two materials videos play on click. The method section has a silent, looping digital abacus animation with a still image for visitors who prefer reduced motion. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-mental-arithmetic) for the editorial plan.
+
+## English programme page
+
+The B2B draft uses the shared franchise header and locally hosted course imagery. It describes the teaching and practice experience, published class format, materials and partnership offer. The public [English page for families](https://amakids.com/program/english/) remains the destination for trial lessons. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the audit, competitor references and curriculum and platform video plan.
 
 ## Deployment and versioning
 

@@ -12,7 +12,7 @@
 .header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .brand{flex:none}.brand img{width:148px;height:auto}
 .main-nav{display:flex;align-items:center;gap:27px;color:#4f5870;font:700 14px var(--font)}
-.main-nav>a:not(.nav-cta){position:relative}
+.main-nav>a:not(.nav-cta){position:relative;color:inherit;text-decoration:none}
 .main-nav>a:not(.nav-cta):hover,.main-nav>a.is-active,.nav-dropdown.is-active>a{color:var(--pink)}
 .main-nav>a.is-active:after{content:"";position:absolute;right:0;bottom:-10px;left:0;height:2px;border-radius:2px;background:var(--pink)}
 .nav-dropdown{position:relative;display:flex;align-items:center;gap:4px}

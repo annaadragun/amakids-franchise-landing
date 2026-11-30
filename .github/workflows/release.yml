@@ -38,6 +38,9 @@ jobs:
           preview_url="${site_url}versions/${TAG_NAME}/"
           {
             printf '## Published site\n\n'
+            if [[ -f ready-for-develop/programs/english/index.html ]]; then
+              printf -- '- **English · %s** — <%sprograms/english/>\n' "$TAG_NAME" "$preview_url"
+            fi
             if [[ -f ready-for-develop/programs/mental-arithmetic/index.html ]]; then
               printf -- '- **Mental Arithmetic · %s** — <%sprograms/mental-arithmetic/>\n' "$TAG_NAME" "$preview_url"
             fi

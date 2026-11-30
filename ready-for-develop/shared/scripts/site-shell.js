@@ -10,6 +10,7 @@
     document.querySelectorAll('[data-site-header]').forEach(function (header, index) {
         var base = header.getAttribute('data-base') || '.';
         var activeRoute = header.getAttribute('data-route') || 'home';
+        var activeProgram = header.getAttribute('data-program');
         var navId = 'main-nav-' + index;
         var navLinks = routes.map(function (route) {
             var current = route.id === activeRoute;
@@ -19,6 +20,7 @@
                     '<button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-label="Open program pages"><span></span></button>' +
                     '<div class="nav-dropdown-panel">' +
                         '<a href="' + base + '/programs/mental-arithmetic/">Abacus &amp; Mental Arithmetic</a>' +
+                        '<a href="' + base + '/programs/english/"' + (activeProgram === 'english' ? ' aria-current="page"' : '') + '>English Classes</a>' +
                     '</div>' +
                 '</div>';
             }
@@ -27,12 +29,15 @@
         var cta = header.hasAttribute('data-dialog-cta')
             ? '<button class="nav-cta" type="button" data-open-lead="presentation" data-cta-location="header">Get the presentation</button>'
             : '<a class="nav-cta" href="' + base + '/#presentation" data-cta-location="header">Get the presentation</a>';
+        var mobileCta = header.hasAttribute('data-dialog-cta')
+            ? '<button class="nav-cta nav-cta-mobile" type="button" data-open-lead="presentation" data-cta-location="header">Get the presentation</button>'
+            : '<a class="nav-cta nav-cta-mobile" href="' + base + '/#presentation" data-cta-location="header">Get the presentation</a>';
 
         header.innerHTML = '<div class="shell header-inner">' +
             '<a class="brand" href="' + base + '/" aria-label="AMAkids home">' +
                 '<img src="' + base + '/shared/assets/brand/logo-header.webp" alt="AMAkids">' +
             '</a>' +
-            '<button class="nav-cta nav-cta-mobile" type="button" data-open-lead="presentation" data-cta-location="header">Get the presentation</button>' +
+            mobileCta +
             '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="' + navId + '">' +
                 '<span></span><span></span><span></span><span class="visually-hidden">Open menu</span>' +
             '</button>' +
