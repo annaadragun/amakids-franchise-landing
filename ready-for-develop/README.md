@@ -81,6 +81,7 @@ The English page uses the shared franchise header and locally hosted course medi
 - Franchise-wide releases use `v*`. The first English release keeps its published tag `v0.5.0`. The published Mental Arithmetic releases keep the tags `v0.2.0`, `v0.3.0` and `v0.3.1`.
 - GitHub automatically attaches ZIP and TAR source archives to every release.
 - Published tags are permanent snapshots. Make changes on `main`, then create the next semantic version in the relevant series.
+- GitHub Pages stores one copy of each distinct video used in versioned previews. Each preview links to the exact video from its tag using a URL based on the file's SHA-256 hash.
 - Release automation records the tag in `.github/published-version-tags.txt` on `main` and explicitly starts the Pages deployment.
 - The Pages deployment adds `noindex, noimageindex` to the HTML it serves at the latest and versioned URLs. This keeps the pages accessible by direct link while opting out of search indexing.
 

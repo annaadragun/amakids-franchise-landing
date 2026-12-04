@@ -40,6 +40,9 @@ jobs:
               | tar -x --strip-components=1 -C "public/versions/$tag"
           done < <(git tag --list 'v*' 'english-v*' 'mental-arithmetic-v*' --sort=version:refname)
 
+      - name: Share identical videos across versioned previews
+        run: python3 .github/scripts/share-versioned-videos.py public
+
       - name: Exclude published HTML from search indexing
         shell: bash
         run: |
