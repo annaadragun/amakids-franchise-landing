@@ -71,7 +71,7 @@ The course page uses its original program header, with dedicated assets and styl
 
 ## English programme page
 
-The English page uses the shared franchise header and locally hosted course media. It presents the optional preparatory Level 0, the four core levels, workbook covers, student practice, teacher resources and partnership options. Both the course promo and the student platform tour are available under the Videos anchor. The public [English page for families](https://amakids.com/program/english/) is the destination for trial lessons. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the curriculum, content sources and video details.
+The English page uses the shared franchise header and locally hosted course media. It presents the four core levels first, with Level 0 and expansion modules underneath, then the learning tools, teacher toolkit, onboarding and partner FAQ. The course promo is in the hero. The student walkthrough is embedded in the learning tools section and keeps the `#videos` anchor. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the curriculum, content sources and video details.
 
 ## Deployment and versioning
 
