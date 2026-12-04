@@ -33,7 +33,7 @@ ready-for-develop/
     │   ├── styles/
     │   └── videos/
     ├── mental-arithmetic/             # program-page images, styles and behavior
-    └── english/                       # English program images and styles
+    └── english/                       # English program images, video, styles and playback script
 ```
 
 Use `shared/` only for reusable website-wide code and assets. Give every substantial new page or feature its own directory under `modules/`. Routes remain at the web root and load their shared and module-specific resources with relative paths.
@@ -71,7 +71,7 @@ The course page uses its original program header, with dedicated assets and styl
 
 ## English programme page
 
-The B2B draft uses the shared franchise header and locally hosted course imagery. It describes the teaching and practice experience, published class format, materials and partnership offer. The public [English page for families](https://amakids.com/program/english/) remains the destination for trial lessons. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the audit, competitor references and curriculum and platform video plan.
+The English page uses the shared franchise header and locally hosted course media. It presents the optional preparatory Level 0, the four core levels, workbook covers, student practice, teacher resources and partnership options. Both the course promo and the student platform tour are available under the Videos anchor. The public [English page for families](https://amakids.com/program/english/) is the destination for trial lessons. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the curriculum, content sources and video details.
 
 ## Deployment and versioning
 
