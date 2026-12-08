@@ -71,7 +71,7 @@ The course page uses its original program header, with dedicated assets and styl
 
 ## English programme page
 
-The English page uses the shared franchise header and locally hosted course media. It presents the four core levels first, with Level 0 and expansion modules underneath, then the learning tools, teacher toolkit, onboarding and partner FAQ. The course promo is in the hero. The student walkthrough is embedded in the learning tools section and keeps the `#videos` anchor. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the curriculum, content sources and video details.
+The English page uses the shared franchise header and locally hosted course media. It presents the four core levels first, followed by entry requirements and learning outcomes for Levels 0–4 and a separate optional preparatory stage. The learning tools, teacher toolkit, onboarding and partner FAQ follow. The course promo is in the hero. The student walkthrough is embedded in the learning tools section and keeps the `#videos` anchor. See [CONTENT-PLAN.md](CONTENT-PLAN.md#страница-english-для-партнёров) for the curriculum, content sources and video details.
 
 ## Deployment and versioning
 
